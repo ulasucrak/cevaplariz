@@ -32,19 +32,28 @@ app.use('/api/subscription', apiLimiter, require('./routes/subscription'));
 // Serve static files (index.html, etc.)
 app.use(express.static('.'));
 
-// Initialize database then start server
+// Initialize database then start server (local dev) or export for Vercel
 const PORT = process.env.PORT || 3000;
-initDB()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`\nCevaplarız server running at http://localhost:${PORT}`);
-      console.log('iyzico env:', process.env.IYZICO_BASE_URL);
-      if (!process.env.IYZICO_STARTER_PLAN_REF) {
-        console.warn('\nWARNING: IYZICO_STARTER_PLAN_REF is not set. Run: node setup-iyzico.js\n');
-      }
+
+if (process.env.VERCEL) {
+  // Vercel: initialize DB and export app
+  initDB()
+    .then(() => console.log('Database ready'))
+    .catch(err => console.error('Failed to initialize database:', err));
+  module.exports = app;
+} else {
+  initDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`\nCevaplarız server running at http://localhost:${PORT}`);
+        console.log('iyzico env:', process.env.IYZICO_BASE_URL);
+        if (!process.env.IYZICO_STARTER_PLAN_REF) {
+          console.warn('\nWARNING: IYZICO_STARTER_PLAN_REF is not set. Run: node setup-iyzico.js\n');
+        }
+      });
+    })
+    .catch(err => {
+      console.error('Failed to initialize database:', err);
+      process.exit(1);
     });
-  })
-  .catch(err => {
-    console.error('Failed to initialize database:', err);
-    process.exit(1);
-  });
+}
