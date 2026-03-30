@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cevaplarız — Hepsiburada Satıcıları için Otomatik Müşteri Yanıtı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=Lora:ital,wght@1,400;1,500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #18181b;
+      background: #fff;
+    }
+
+    .serif-em {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #71717a;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: #18181b;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .testimonial-card p {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #27272a;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-green {
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0;
+    }
+
+    .badge-yellow {
+      background: #fef3c7;
+      color: #d97706;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .badge-red {
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .score-green {
+      background: #dcfce7;
+      color: #16a34a;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .score-yellow {
+      background: #fef3c7;
+      color: #d97706;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .pricing-card {
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      padding: 28px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pricing-card.featured {
+      background: #09090b;
+      border-color: #27272a;
+      color: #fff;
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e4e4e7;
+      padding: 20px 0;
+      cursor: pointer;
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid #e4e4e7;
+    }
+
+    .faq-answer {
+      display: none;
+      font-size: 14px;
+      color: #71717a;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      padding-top: 12px;
+    }
+
+    .faq-answer.open {
+      display: block;
+    }
+
+    .tab-btn {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      transition: all 0.15s;
+      cursor: pointer;
+      color: #71717a;
+      background: transparent;
+      border: none;
+    }
+
+    .tab-btn.active {
+      background: #18181b;
+      color: #fff;
+    }
+
+    .hex {
+      width: 48px;
+      height: 55px;
+      background: #27272a;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .hex:nth-child(3n) {
+      background: #3f3f46;
+    }
+
+    .hex:nth-child(5n) {
+      background: #1a1a1e;
+    }
+
+    .mock-ui {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .chunk-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: -0.01em;
+    }
+
+    .compare-check {
+      color: #16a34a;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .compare-x {
+      color: #dc2626;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 1. Announcement Banner -->
+  <div
+    style="background:#09090b;color:#fff;font-size:12px;font-weight:500;text-align:center;padding:10px 16px;letter-spacing:-0.01em;">
+    Yeni: Katalog değişince yanıtlar otomatik güncelleniyor —&nbsp;<a href="#features"
+      style="text-decoration:underline;color:#a5b4fc;">Nasıl çalışır? →</a>
+  </div>
+
+  <!-- 2. Sticky Nav -->
+  <header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e4e4e7;height:68px;">
+    <div
+      style="max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div
+          style="width:28px;height:28px;background:#09090b;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 10L7 4L11 10" stroke="white" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M4.5 8H9.5" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span style="font-size:17px;font-weight:700;letter-spacing:-0.04em;color:#18181b;">Cevaplarız</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:28px;">
+        <a href="#features" class="nav-link">Özellikler</a>
+        <a href="#pricing" class="nav-link">Fiyatlandırma</a>
+        <a href="#comparison" class="nav-link">Karşılaştırma</a>
+        <a href="#faq" class="nav-link">SSS</a>
+      </nav>
+      <div id="nav-cta" style="display:flex;align-items:center;gap:8px;">
+        <a href="#" onclick="event.preventDefault();openAuthModal('login')"
+          style="font-size:13px;font-weight:500;color:#71717a;text-decoration:none;padding:9px 14px;letter-spacing:-0.01em;transition:color 0.15s;"
+          onmouseover="this.style.color='#18181b'" onmouseout="this.style.color='#71717a'">Giriş Yap</a>
+        <a href="#" onclick="event.preventDefault();openAuthModal('register')"
+          style="background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;transition:background 0.15s;"
+          onmouseover="this.style.background='#27272a'" onmouseout="this.style.background='#09090b'">Kayıt Ol</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Hero -->
+  <section style="background:#fff;padding:80px 24px 64px;text-align:center;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="margin-bottom:20px;">
+        <span
+          style="background:#f4f4f5;border:1px solid #e4e4e7;color:#71717a;font-size:12px;font-weight:600;padding:5px 14px;border-radius:99px;letter-spacing:0.02em;text-transform:uppercase;">Hepsiburada
+          Entegrasyonu</span>
+      </div>
+      <h1
+        style="font-size:56px;line-height:60px;font-weight:600;letter-spacing:-0.025em;color:#18181b;max-width:720px;margin:0 auto 20px;">
+        Müşteri sorularına <em class="serif-em">siz uğraşmadan</em><br>cevap verin.
+      </h1>
+      <p
+        style="font-size:16px;font-weight:400;line-height:1.65;color:#71717a;max-width:520px;margin:0 auto 32px;letter-spacing:-0.01em;">
+        Cevaplarız, ürün kataloğunuzu okur ve her soruya güncel, doğru, güven skorlu yanıt üretir. Katalog değişince
+        yanıtlar da otomatik güncellenir — siz dahil olmadan.
+      </p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="#" onclick="event.preventDefault();handlePlanClick('free')"
+          style="background:#09090b;color:#fff;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;text-decoration:none;letter-spacing:-0.01em;">100
+          Ücretsiz Yanıt Kredisi Al</a>
+        <a href="#features"
+          style="background:#fff;color:#18181b;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;text-decoration:none;letter-spacing:-0.01em;border:1px solid #e4e4e7;">Demo
+          Talep Et →</a>
+      </div>
+      <p style="font-size:12px;color:#a1a1aa;margin-top:14px;letter-spacing:-0.01em;">Kredi kartı gerekmez · 2 dakikada
+        entegrasyon · Hepsiburada satıcısıysan hazırsın</p>
+
+      <!-- Testimonial Grid Row 1 -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px;text-align:left;">
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#fce7f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#db2777;flex-shrink:0;">
+              AY</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Arif Y.</div>
+              <div style="font-size:11px;color:#71717a;">@arifytekstil</div>
+            </div>
+          </div>
+          <p>Günde 50+ soruyu tek tek yanıtlamaktan kurtuldum. Güven skoru sayesinde hangi yanıtların doğru olduğunu da
+            görüyorum.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Tekstil
+            · 847 ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#1d4ed8;flex-shrink:0;">
+              ZK</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Zeynep K.</div>
+              <div style="font-size:11px;color:#71717a;">@zeynekelektronik</div>
+            </div>
+          </div>
+          <p>Katalog değişince yanıtların otomatik güncellenmesi inanılmaz fark yarattı. Artık yanlış yanıt korkum yok,
+            her bilgi her zaman güncel.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Elektronik
+            · 312 ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#16a34a;flex-shrink:0;">
+              MD</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Mehmet D.</div>
+              <div style="font-size:11px;color:#71717a;">@mehmetspor</div>
+            </div>
+          </div>
+          <p>Onay modunu kategori bazında ayarlamak harika. Elektronik için her yanıtı onaylıyorum, tekstil için otonom
+            çalışıyor.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Spor
+            · 1.2k ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#d97706;flex-shrink:0;">
+              SA</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Seda A.</div>
+              <div style="font-size:11px;color:#71717a;">@sedaevdekor</div>
+            </div>
+          </div>
+          <p>%70 üzeri otonom yanıt oranım var. Artık müşteri sorularına zaman harcamıyorum, işime odaklanıyorum.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Ev
+            Dekorasyon · 560 ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#7c3aed;flex-shrink:0;">
+              CÖ</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Can Ö.</div>
+              <div style="font-size:11px;color:#71717a;">@cankozmetik</div>
+            </div>
+          </div>
+          <p>Katalog iyileştirme önerileri sayesinde hangi ürün açıklamalarımın eksik olduğunu fark ettim. İnanılmaz bir
+            özellik.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Kozmetik
+            · 289 ürün</span>
+        </div>
+      </div>
+      <!-- Testimonial Grid Row 2 -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px;text-align:left;">
+        <div class="testimonial-card" style="grid-column:span 2;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#15803d;flex-shrink:0;">
+              BY</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Burcu Y.</div>
+              <div style="font-size:11px;color:#71717a;">Hepsiburada Satıcısı</div>
+            </div>
+          </div>
+          <p>Garanti süresi soruları en çok zaman alan soru tipiydi. Cevaplarız bunu katalogdan otomatik çekiyor.
+            AutoClosed hiç almadım artık. Hepsiburada'nın 2 iş günü kuralı için biçilmiş kaftan.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Giyim
+            · 2.1k ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#ea580c;flex-shrink:0;">
+              TK</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Tarık K.</div>
+              <div style="font-size:11px;color:#71717a;">@tarikkosk</div>
+            </div>
+          </div>
+          <p>Beden önerisi soruları için %90+ güven skoru alıyorum. Ürün açıklamalarım eksiksiz olunca sihir gibi
+            çalışıyor.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Ayakkabı
+            · 430 ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#fdf2f8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#a21caf;flex-shrink:0;">
+              NŞ</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Nilüfer Ş.</div>
+              <div style="font-size:11px;color:#71717a;">@niluferstore</div>
+            </div>
+          </div>
+          <p>Yanıt kalitesi klasik şablon çözümleriyle karşılaştırılabilir değil. Satıcı Notu alanı sayesinde özel
+            koşullarımı da ekleyebildim.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Çanta
+            · 178 ürün</span>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:28px;height:28px;border-radius:50%;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0284c7;flex-shrink:0;">
+              AE</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:#18181b;">Ali E.</div>
+              <div style="font-size:11px;color:#71717a;">@alielektronik</div>
+            </div>
+          </div>
+          <p>Resmi / Samimi / Kısa & Öz ton seçenekleri tam benim ihtiyacım. Elektronik için resmi, giyim için samimi
+            kullanıyorum.</p>
+          <span
+            style="font-size:11px;background:#f4f4f5;color:#71717a;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:500;">Elektronik
+            · 95 ürün</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Stats Bar -->
+  <section style="background:#fff;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;padding:40px 24px;">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;">
+      <div style="text-align:center;padding:0 24px;border-right:1px solid #e4e4e7;">
+        <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em;color:#18181b;line-height:1;">≥%70</div>
+        <div style="font-size:13px;color:#71717a;margin-top:6px;font-weight:500;letter-spacing:-0.01em;">Otonom Yanıt
+          Oranı</div>
+      </div>
+      <div style="text-align:center;padding:0 24px;border-right:1px solid #e4e4e7;">
+        <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em;color:#18181b;line-height:1;">&lt;5 dk</div>
+        <div style="font-size:13px;color:#71717a;margin-top:6px;font-weight:500;letter-spacing:-0.01em;">Ortalama Yanıt
+          Süresi</div>
+      </div>
+      <div style="text-align:center;padding:0 24px;border-right:1px solid #e4e4e7;">
+        <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em;color:#18181b;line-height:1;">72/100</div>
+        <div style="font-size:13px;color:#71717a;margin-top:6px;font-weight:500;letter-spacing:-0.01em;">Ortalama Güven
+          Skoru</div>
+      </div>
+      <div style="text-align:center;padding:0 24px;">
+        <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em;color:#18181b;line-height:1;">&lt;%15</div>
+        <div style="font-size:13px;color:#71717a;margin-top:6px;font-weight:500;letter-spacing:-0.01em;">Fallback Oranı
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Platform Integration -->
+  <section style="background:#fff;padding:56px 24px;text-align:center;">
+    <p
+      style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;margin-bottom:20px;">
+      ENTEGRE ÇALIŞIR</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px;">
+      <span style="font-size:26px;font-weight:800;letter-spacing:-0.03em;color:#f97316;">Hepsiburada</span>
+      <span
+        style="background:#f4f4f5;color:#71717a;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;">Aktif</span>
+    </div>
+    <p style="font-size:13px;color:#a1a1aa;font-weight:500;">Faz 2: <span style="color:#c4c4c4;">Trendyol</span> · <span
+        style="color:#c4c4c4;">N11</span> · <span style="color:#c4c4c4;">Çiçeksepeti</span> &nbsp;— yakında</p>
+  </section>
+
+  <!-- 6. Differentiator Section -->
+  <section style="background:#f8f8f9;padding:80px 24px;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;">
+    <div style="max-width:960px;margin:0 auto;text-align:center;">
+      <p
+        style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px;">
+        NEDEN CEVAPLARIZI?</p>
+      <h2
+        style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:14px;">
+        Klasik yöntemler şablon doldurur. Cevaplarız <em class="serif-em">katalog okur.</em>
+      </h2>
+      <p
+        style="font-size:16px;color:#71717a;max-width:540px;margin:0 auto 48px;line-height:1.65;letter-spacing:-0.01em;">
+        Şablon tabanlı çözümler katalog değişince eskir. Cevaplarız her soruyu güncel katalog verisiyle eşleştirir.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;">
+        <div style="background:#fff;border:1px solid #fca5a5;border-radius:16px;padding:28px;">
+          <div
+            style="font-size:13px;font-weight:700;color:#dc2626;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:16px;">✗</span> Klasik Yöntem
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#fca5a5;font-weight:700;flex-shrink:0;margin-top:1px;">—</span><span
+                style="font-size:14px;color:#71717a;line-height:1.55;">Şablon bir kez yazılır, katalog değişince manuel
+                güncelleme gerekir</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#fca5a5;font-weight:700;flex-shrink:0;margin-top:1px;">—</span><span
+                style="font-size:14px;color:#71717a;line-height:1.55;">Fiyat değiştiğinde yanıt otomatik
+                güncellenemez</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#fca5a5;font-weight:700;flex-shrink:0;margin-top:1px;">—</span><span
+                style="font-size:14px;color:#71717a;line-height:1.55;">Hangi kaynaktan üretildiği belirsiz, doğrulama
+                yok</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#fca5a5;font-weight:700;flex-shrink:0;margin-top:1px;">—</span><span
+                style="font-size:14px;color:#71717a;line-height:1.55;">Tüm kategoriler için tek tip şablon, ton kontrolü
+                yok</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#fca5a5;font-weight:700;flex-shrink:0;margin-top:1px;">—</span><span
+                style="font-size:14px;color:#71717a;line-height:1.55;">Güven skoru veya doğruluk göstergesi
+                bulunmuyor</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #86efac;border-radius:16px;padding:28px;">
+          <div
+            style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:16px;">✓</span> Cevaplarız ile
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#86efac;font-weight:700;flex-shrink:0;margin-top:1px;">✓</span><span
+                style="font-size:14px;color:#27272a;line-height:1.55;">Katalog değişince yanıtlar otomatik güncellenir —
+                sıfır müdahale</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#86efac;font-weight:700;flex-shrink:0;margin-top:1px;">✓</span><span
+                style="font-size:14px;color:#27272a;line-height:1.55;">Her yanıt güncel stok, fiyat ve açıklamadan
+                üretilir</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#86efac;font-weight:700;flex-shrink:0;margin-top:1px;">✓</span><span
+                style="font-size:14px;color:#27272a;line-height:1.55;">Her yanıtta kaynak şeffaflığı ve 0–100 güven
+                skoru</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#86efac;font-weight:700;flex-shrink:0;margin-top:1px;">✓</span><span
+                style="font-size:14px;color:#27272a;line-height:1.55;">Kategori ve mağaza bazında ton kontrolü (Resmi /
+                Samimi / Kısa)</span></div>
+            <div style="display:flex;align-items:flex-start;gap:10px;"><span
+                style="color:#86efac;font-weight:700;flex-shrink:0;margin-top:1px;">✓</span><span
+                style="font-size:14px;color:#27272a;line-height:1.55;">Eksik katalog bilgisi tespit edilir, iyileştirme
+                önerisi gönderilir</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div id="features"></div>
+
+  <!-- 7. Feature 1 — RAG Pipeline -->
+  <section style="background:#fff;padding:96px 24px;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div>
+        <h2
+          style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:16px;">
+          Kataloğunuz değiştikçe,<br><em class="serif-em">yanıtlarınız da.</em>
+        </h2>
+        <p style="font-size:16px;color:#71717a;line-height:1.65;letter-spacing:-0.01em;margin-bottom:32px;">
+          Cevaplarız ürün başlıklarınızı, açıklamalarınızı, varyantlarınızı ve teknik özelliklerini okur. Fiyat, stok
+          veya açıklama değiştiğinde yanıtlar otomatik olarak güncellenir.
+        </p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Her 2 dakikada bir yeni
+              soruları otomatik çeker, önceliği expireDate'e göre sıralar</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Katalog değişikliği
+              algılandığında tüm yanıtlar otomatik olarak güncellenir</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Her ürünün tüm bilgileri
+              taranır, en alakalı veri otomatik seçilir</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Satıcı Notu alanı:
+              API'den gelmeyen özel bilgiler için ek kaynak</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Mock UI: RAG Pipeline -->
+      <div class="mock-ui">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#18181b;letter-spacing:-0.01em;">📦 Nike Air Force 1 '07
+            </div>
+            <div style="font-size:12px;color:#71717a;margin-top:2px;">Son güncelleme: 47 sn önce</div>
+          </div>
+          <span class="badge-green">Senkronize</span>
+        </div>
+        <div style="height:1px;background:#e4e4e7;margin-bottom:14px;"></div>
+        <div
+          style="font-size:10px;font-weight:700;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">
+          ÜRÜN BİLGİLERİ</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+          <span class="chunk-pill">Beden: 36–47</span>
+          <span class="chunk-pill">Malzeme: %100 deri</span>
+          <span class="chunk-pill">Kargo: 2–3 gün</span>
+          <span class="chunk-pill">Garanti: 24 ay</span>
+          <span class="chunk-pill">Renk: 8 varyant</span>
+          <span class="chunk-pill">Ağırlık: 340g</span>
+        </div>
+        <div style="height:1px;background:#e4e4e7;margin-bottom:14px;"></div>
+        <div
+          style="font-size:10px;font-weight:700;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">
+          GELEN SORU</div>
+        <div
+          style="background:#f8f8f9;border-radius:10px;padding:10px 12px;font-size:13px;color:#27272a;margin-bottom:10px;">
+          👤 <em>"42 numara yerine 43 almalı mıyım, ayağım biraz geniş"</em>
+        </div>
+        <div
+          style="display:flex;align-items:center;gap:8px;font-size:11px;color:#1d4ed8;font-weight:600;margin-bottom:10px;">
+          <span style="background:#eff6ff;padding:3px 8px;border-radius:6px;">Eşleşen bilgi: Beden tablosu · Güven:
+            94/100</span>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:10px 12px;">
+          <div style="font-size:10px;font-weight:700;color:#16a34a;margin-bottom:4px;">CEVAPLARIZI YANITI — OTOMATİK
+            GÖNDERİLDİ</div>
+          <div style="font-size:13px;color:#27272a;line-height:1.5;">"Nike Air Force 1 kalıbı daraltıcıdır. Geniş ayak
+            yapısı için yarım numara büyük almanızı öneririz. 42 yerine 43 tercih edilebilir…"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Feature 2 — Confidence Score -->
+  <section style="background:#f8f8f9;padding:96px 24px;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <!-- Mock UI: Confidence Score -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="mock-ui">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#18181b;">Nike Air Force 1 '07</div>
+              <div style="font-size:12px;color:#71717a;margin-top:2px;">Boyut sorusu · 4 dk önce</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="score-green">87<span style="font-size:13px;font-weight:500;">/100</span></div>
+              <div style="font-size:10px;font-weight:700;color:#16a34a;margin-top:4px;letter-spacing:0.02em;">OTOMATİK
+                GÖNDERİLDİ</div>
+            </div>
+          </div>
+          <div
+            style="background:#f8f8f9;border-radius:10px;padding:10px 12px;font-size:13px;color:#71717a;margin-bottom:10px;">
+            👤 <em>"42 numara yerine 43 almalı mıyım, ayağım biraz geniş"</em>
+          </div>
+          <div
+            style="background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 12px;font-size:13px;color:#27272a;line-height:1.5;margin-bottom:10px;">
+            "Nike Air Force 1'in kalıbı daraltıcıdır. Geniş ayak yapısı için yarım numara büyük almanızı öneririz…"
+          </div>
+          <div style="font-size:11px;color:#a1a1aa;">Kaynak: <span style="color:#71717a;font-weight:500;">Beden tablosu
+              · Ürün açıklaması</span></div>
+        </div>
+        <div class="mock-ui" style="opacity:0.85;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#18181b;">Samsung 65W Şarj Adaptörü</div>
+              <div style="font-size:12px;color:#71717a;margin-top:2px;">Uyumluluk sorusu · 12 dk önce</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="score-yellow">61<span style="font-size:13px;font-weight:500;">/100</span></div>
+              <div style="font-size:10px;font-weight:700;color:#d97706;margin-top:4px;letter-spacing:0.02em;">ONAY
+                BEKLİYOR</div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:8px;height:8px;background:#dc2626;border-radius:50%;flex-shrink:0;margin-top:4px;"></div>
+          <div>
+            <div style="font-size:12px;font-weight:600;color:#18181b;">Skor &lt;50 → Katalog öneri tetiklendi</div>
+            <div style="font-size:12px;color:#71717a;margin-top:2px;">Garanti süresi bilgisi eksik tespit edildi</div>
+          </div>
+          <span class="badge-red" style="margin-left:auto;flex-shrink:0;">43/100</span>
+        </div>
+      </div>
+      <div>
+        <h2
+          style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:16px;">
+          Her yanıtta <em class="serif-em">güven skoru.</em><br>Her zaman.
+        </h2>
+        <p style="font-size:16px;color:#71717a;line-height:1.65;letter-spacing:-0.01em;margin-bottom:32px;">
+          Yanıtın doğruluğunu kör kabul etmek zorunda değilsiniz. 0–100 renk kodlu güven skoru ve hangi ürün bilgisinden
+          üretildiğinin tam şeffaflığı.
+        </p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <span
+              style="width:10px;height:10px;border-radius:50%;background:#16a34a;flex-shrink:0;margin-top:4px;"></span>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;"><strong>Yeşil
+                (≥75):</strong> Otonom gönderim — sıfır müdahale gerekir</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <span
+              style="width:10px;height:10px;border-radius:50%;background:#d97706;flex-shrink:0;margin-top:4px;"></span>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;"><strong>Sarı
+                (50–74):</strong> Onay kuyruğuna al, anlık bildirim gönder</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <span
+              style="width:10px;height:10px;border-radius:50%;background:#dc2626;flex-shrink:0;margin-top:4px;"></span>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;"><strong>Kırmızı
+                (&lt;50):</strong> Sizi yönlendir + katalog iyileştirme önerisi tetikle</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div>
+            <span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">"Bu yanıt hangi bilgiden
+              üretildi?" sorusunun cevabı her zaman görünür</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Feature 3 — Autonomous/Approval Modes -->
+  <section style="background:#fff;padding:96px 24px;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div>
+        <h2
+          style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:16px;">
+          Otonom mu, onaylı mı?<br><em class="serif-em">Siz karar verin.</em>
+        </h2>
+        <p style="font-size:16px;color:#71717a;line-height:1.65;letter-spacing:-0.01em;margin-bottom:32px;">
+          Mağaza genelinde veya kategori bazında mod seçin. Güven skoru ≥75 olduğunda yanıt otomatik gönderilir; düşük
+          skorda onay kuyruğuna alınır.
+        </p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Güven ≥75
+              → otomatik gönderim, bildirim yok, sıfır müdahale</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Güven
+              &lt;75 → onay kuyruğu, tek tıkla onayla veya düzenle</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Kategori
+              bazında ayrı mod: Tekstil otonom, Elektronik onaylı</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span
+              style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">expireDate'e 4 saat
+              kaldığında öncelik sıralaması ve acil bildirim</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Mock UI: Mode Settings -->
+      <div class="mock-ui">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <div style="font-size:14px;font-weight:700;color:#18181b;">Mod Ayarları</div>
+          <div style="background:#f4f4f5;border-radius:99px;padding:3px;display:inline-flex;">
+            <span
+              style="font-size:12px;font-weight:600;background:#09090b;color:#fff;padding:4px 12px;border-radius:99px;">Otonom</span>
+            <span style="font-size:12px;font-weight:500;color:#71717a;padding:4px 12px;">Onaylı</span>
+          </div>
+        </div>
+        <div
+          style="font-size:10px;font-weight:700;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">
+          KATEGORİ BAZINDA AYARLAR</div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f4f4f5;border-radius:10px;">
+            <span style="font-size:13px;font-weight:500;color:#18181b;">🏷️ Tüm Kategoriler</span>
+            <span class="badge-green">Otonom</span>
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;margin-top:8px;">
+            <span style="font-size:13px;font-weight:500;color:#18181b;">⚡ Elektronik</span>
+            <span class="badge-yellow">Onay Modu</span>
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;margin-top:4px;">
+            <span style="font-size:13px;font-weight:500;color:#18181b;">👕 Tekstil</span>
+            <span class="badge-green">Otonom</span>
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;margin-top:4px;">
+            <span style="font-size:13px;font-weight:500;color:#18181b;">🏠 Ev &amp; Bahçe</span>
+            <span class="badge-green">Otonom</span>
+          </div>
+        </div>
+        <div
+          style="margin-top:16px;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:16px;">⏰</span>
+          <span style="font-size:12px;font-weight:600;color:#92400e;">2 soru onay bekliyor · En erken: 5 saat
+            kaldı</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Feature 4 — Catalog Suggestions -->
+  <section style="background:#f8f8f9;padding:96px 24px;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <!-- Mock UI: Catalog Improvement -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="mock-ui" style="border-left:4px solid #f59e0b;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:18px;">⚠️</span>
+              <div style="font-size:14px;font-weight:700;color:#18181b;">Katalog İyileştirme Önerisi</div>
+            </div>
+            <span
+              style="background:#fef3c7;color:#d97706;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;">2
+              ürün</span>
+          </div>
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <span style="font-size:13px;font-weight:700;color:#18181b;">Samsung 4K TV 55"</span>
+              <span class="badge-yellow">Düşük Skor</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:flex-start;gap:8px;">
+                <span style="font-size:14px;flex-shrink:0;margin-top:1px;">⚠️</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#27272a;">Garanti süresi belirtilmemiş</div>
+                  <div style="font-size:12px;color:#71717a;margin-top:1px;">Son 7 günde 4 müşteri sordu</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:8px;">
+                <span style="font-size:14px;flex-shrink:0;margin-top:1px;">⚠️</span>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#27272a;">Kurulum kılavuzu linki eksik</div>
+                  <div style="font-size:12px;color:#71717a;margin-top:1px;">Son 3 günde 2 müşteri sordu</div>
+                </div>
+              </div>
+            </div>
+            <a href="#"
+              style="display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;">Ürünü
+              Düzenle →</a>
+          </div>
+          <div style="background:#f9f9f9;border:1px solid #e4e4e7;border-radius:12px;padding:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:700;color:#18181b;">Nike Air Max 2024</span>
+              <span class="badge-red">Kritik</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px;">
+              <span style="font-size:14px;flex-shrink:0;margin-top:1px;">⚠️</span>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#27272a;">Renk varyantları tanımlanmamış</div>
+                <div style="font-size:12px;color:#71717a;margin-top:1px;">Son 5 günde 3 müşteri sordu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:14px 16px;">
+          <div style="font-size:12px;font-weight:600;color:#18181b;margin-bottom:4px;">📧 Günlük Özet E-postası</div>
+          <div style="font-size:12px;color:#71717a;">Her gün 09:00'da eksik katalog alanları ve iyileştirme önerileri
+            iletilir.</div>
+        </div>
+      </div>
+      <div>
+        <h2
+          style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:16px;">
+          Eksik bilgi mi var?<br><em class="serif-em">Biz buluruz.</em>
+        </h2>
+        <p style="font-size:16px;color:#71717a;line-height:1.65;letter-spacing:-0.01em;margin-bottom:32px;">
+          Cevaplarız yanıt üretemediğinde sadece beklemez — hangi ürün açıklamasının eksik olduğunu analiz eder ve somut
+          iyileştirme önerisi gönderir.
+        </p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Güven
+              skoru &lt;50 olduğunda eksik katalog alanları analiz edilir</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Aynı
+              üründen 3+ düşük skor → toplu iyileştirme raporu tetiklenir</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">"Garanti
+              süresi eksik — son 7 günde 4 müşteri sordu" gibi somut gerekçe</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="check-icon" style="margin-top:2px;"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></div><span style="font-size:14px;color:#27272a;line-height:1.55;letter-spacing:-0.01em;">Günlük
+              özet e-posta + anlık panel bildirimi</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Pricing -->
+  <section id="pricing" style="background:#fff;padding:96px 24px;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <h2
+          style="font-size:48px;line-height:52px;font-weight:600;letter-spacing:-0.025em;color:#18181b;margin-bottom:14px;">
+          Bugün <em class="serif-em">ücretsiz</em> başlayın.
+        </h2>
+        <p
+          style="font-size:16px;color:#71717a;max-width:480px;margin:0 auto 24px;line-height:1.65;letter-spacing:-0.01em;">
+          Hepsiburada satıcılarına özel. Kredi kartı gerekmez, taahhüt yok.
+        </p>
+        <div style="display:inline-flex;align-items:center;background:#f4f4f5;border-radius:99px;padding:4px;">
+          <button class="tab-btn active" onclick="switchTab(this,'monthly')">Aylık</button>
+          <button class="tab-btn" onclick="switchTab(this,'annual')">Yıllık <span
+              style="background:#dcfce7;color:#16a34a;font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;margin-left:4px;">2
+              ay hediye</span></button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch;">
+        <!-- Free -->
+        <div class="pricing-card">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#71717a;margin-bottom:8px;">Ücretsiz</div>
+            <div style="font-size:36px;font-weight:700;color:#18181b;letter-spacing:-0.03em;line-height:1;">₺0</div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">sonsuza kadar</div>
+          </div>
+          <p style="font-size:13px;color:#71717a;line-height:1.5;">Başlamak için</p>
+          <div style="height:1px;background:#e4e4e7;"></div>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">100 yanıt kredisi</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">1 mağaza
+                bağlantısı</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Temel otomatik yanıt
+                altyapısı</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">7 gün geçmiş</span>
+            </li>
+          </ul>
+          <a href="#" onclick="event.preventDefault();handlePlanClick('free')"
+            style="display:block;text-align:center;border:1px solid #e4e4e7;color:#18181b;font-size:13px;font-weight:600;padding:10px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;">Ücretsiz
+            Başla</a>
+        </div>
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#71717a;margin-bottom:8px;">Starter</div>
+            <div style="font-size:36px;font-weight:700;color:#18181b;letter-spacing:-0.03em;line-height:1;">₺149<span
+                style="font-size:16px;font-weight:500;color:#71717a;">/ay</span></div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">mağaza başına</div>
+          </div>
+          <p style="font-size:13px;color:#71717a;line-height:1.5;">Büyüyen mağazalar için</p>
+          <div style="height:1px;background:#e4e4e7;"></div>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Sınırsız yanıt</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Gelişmiş otomatik yanıt
+                sistemi</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Güven skoru &amp;
+                şeffaflık</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Katalog iyileştirme
+                önerileri</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">E-posta destek</span>
+            </li>
+          </ul>
+          <a href="#" onclick="event.preventDefault();handlePlanClick('starter')"
+            style="display:block;text-align:center;border:1px solid #e4e4e7;color:#18181b;font-size:13px;font-weight:600;padding:10px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;">Starter'ı
+            Dene</a>
+        </div>
+        <!-- Pro — Featured -->
+        <div class="pricing-card featured">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:600;color:#a1a1aa;">Pro</span>
+              <span
+                style="background:#27272a;color:#a5b4fc;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:0.02em;">EN
+                POPÜLER</span>
+            </div>
+            <div style="font-size:36px;font-weight:700;color:#fff;letter-spacing:-0.03em;line-height:1;">₺299<span
+                style="font-size:16px;font-weight:500;color:#71717a;">/ay</span></div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">mağaza başına</div>
+          </div>
+          <p style="font-size:13px;color:#a1a1aa;line-height:1.5;">Orta ölçek satıcılar için</p>
+          <div style="height:1px;background:#3f3f46;"></div>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div
+                style="width:20px;height:20px;border-radius:50%;background:#3f3f46;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#e4e4e7;letter-spacing:-0.01em;">Starter'daki her
+                şey</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div
+                style="width:20px;height:20px;border-radius:50%;background:#3f3f46;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#e4e4e7;letter-spacing:-0.01em;">Onay modu yönetimi</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div
+                style="width:20px;height:20px;border-radius:50%;background:#3f3f46;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#e4e4e7;letter-spacing:-0.01em;">Kategori bazında ton
+                ayarı</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div
+                style="width:20px;height:20px;border-radius:50%;background:#3f3f46;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#e4e4e7;letter-spacing:-0.01em;">Öncelikli destek</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div
+                style="width:20px;height:20px;border-radius:50%;background:#3f3f46;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#e4e4e7;letter-spacing:-0.01em;">Analitik dashboard (Faz
+                2)</span>
+            </li>
+          </ul>
+          <a href="#" onclick="event.preventDefault();handlePlanClick('pro')"
+            style="display:block;text-align:center;background:#fff;color:#09090b;font-size:13px;font-weight:700;padding:10px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;">Pro'yu
+            Dene</a>
+        </div>
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#71717a;margin-bottom:8px;">Kurumsal</div>
+            <div style="font-size:36px;font-weight:700;color:#18181b;letter-spacing:-0.03em;line-height:1;">Özel</div>
+            <div style="font-size:12px;color:#71717a;margin-top:4px;">fiyat</div>
+          </div>
+          <p style="font-size:13px;color:#71717a;line-height:1.5;">Büyük mağazalar için</p>
+          <div style="height:1px;background:#e4e4e7;"></div>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Pro'daki her şey</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Özel SLA &amp; uptime
+                garantisi</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Dedicated destek
+                ekibi</span>
+            </li>
+            <li style="display:flex;align-items:center;gap:8px;">
+              <div class="check-icon"><svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M2 5.5L4.5 8L9 3" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></div><span style="font-size:13px;color:#27272a;letter-spacing:-0.01em;">Trendyol erken
+                erişim</span>
+            </li>
+          </ul>
+          <a href="mailto:satis@cevaplariz.com"
+            style="display:block;text-align:center;border:1px solid #e4e4e7;color:#18181b;font-size:13px;font-weight:600;padding:10px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;">Satış
+            Ekibiyle Konuş</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Comparison Table -->
+  <section id="comparison"
+    style="background:#f8f8f9;padding:80px 24px;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;">
+    <div style="max-width:860px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <h2
+          style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;margin-bottom:14px;">
+          Cevaplarız'ı <em class="serif-em">farklı kılan</em> nedir?
+        </h2>
+        <p style="font-size:15px;color:#71717a;max-width:440px;margin:0 auto;letter-spacing:-0.01em;line-height:1.6;">
+          Özellik bazında tarafsız karşılaştırma.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #e4e4e7;border-radius:16px;overflow:hidden;">
+        <div
+          style="display:grid;grid-template-columns:1fr 1fr 1fr;background:#f4f4f5;padding:14px 24px;border-bottom:1px solid #e4e4e7;">
+          <div style="font-size:12px;font-weight:700;color:#71717a;letter-spacing:0.02em;text-transform:uppercase;">
+            Özellik</div>
+          <div style="font-size:13px;font-weight:700;color:#18181b;text-align:center;">Cevaplarız</div>
+          <div style="font-size:13px;font-weight:500;color:#71717a;text-align:center;">Şablon Tabanlı Çözüm</div>
+        </div>
+        <div id="compare-rows">
+          <!-- rows injected below -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. FAQ -->
+  <section id="faq" style="background:#fff;padding:80px 24px;">
+    <div style="max-width:720px;margin:0 auto;">
+      <h2
+        style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.02em;color:#18181b;text-align:center;margin-bottom:48px;">
+        Sıkça sorulan sorular.</h2>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- 14. Dark CTA -->
+  <section style="background:#09090b;padding:96px 24px;position:relative;overflow:hidden;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div>
+        <h2
+          style="font-size:48px;line-height:52px;font-weight:600;letter-spacing:-0.025em;color:#fff;margin-bottom:16px;">
+          100 Ücretsiz Yanıt<br>Kredisiyle <em class="serif-em">başlayın.</em>
+        </h2>
+        <p style="font-size:16px;color:#71717a;line-height:1.65;letter-spacing:-0.01em;margin-bottom:32px;">
+          Hepsiburada mağazanızı 2 dakikada bağlayın.<br>Kredi kartı yok, taahhüt yok.
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="#" onclick="event.preventDefault();handlePlanClick('free')"
+            style="background:#fff;color:#09090b;font-size:14px;font-weight:700;padding:11px 22px;border-radius:10px;text-decoration:none;letter-spacing:-0.01em;">Ücretsiz
+            Başla</a>
+          <a href="#"
+            style="background:transparent;color:#e4e4e7;font-size:14px;font-weight:600;padding:11px 22px;border-radius:10px;text-decoration:none;letter-spacing:-0.01em;border:1px solid #3f3f46;">Demo
+            Talep Et</a>
+        </div>
+      </div>
+      <div style="position:relative;height:240px;overflow:hidden;opacity:0.4;">
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Footer -->
+  <footer style="background:#0d0d10;padding:64px 24px 32px;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+            <div
+              style="width:26px;height:26px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M2.5 9.5L6.5 3.5L10.5 9.5" stroke="#09090b" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M4 7.5H9" stroke="#09090b" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span style="font-size:16px;font-weight:700;letter-spacing:-0.04em;color:#fff;">Cevaplarız</span>
+          </div>
+          <p style="font-size:13px;color:#71717a;line-height:1.65;max-width:220px;letter-spacing:-0.01em;">Hepsiburada
+            satıcıları için müşteri sorularını otomatik yanıtlayan akıllı asistan.</p>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e4e4e7;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:16px;">
+            Ürün</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#features"
+              style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Özellikler</a>
+            <a href="#pricing"
+              style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Fiyatlandırma</a>
+            <a href="#comparison"
+              style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Karşılaştırma</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Güvenlik</a>
+          </div>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e4e4e7;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:16px;">
+            Entegrasyon</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#"
+              style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Hepsiburada</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">API
+              Dokümanı</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Webhook</a>
+            <a href="#" style="font-size:13px;color:#3f3f46;text-decoration:none;letter-spacing:-0.01em;">Trendyol
+              (yakında)</a>
+          </div>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e4e4e7;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:16px;">
+            Şirket</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Hakkımızda</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Blog</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Kariyer</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">İletişim</a>
+          </div>
+        </div>
+        <div>
+          <div
+            style="font-size:12px;font-weight:700;color:#e4e4e7;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:16px;">
+            Destek</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#faq" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">SSS</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Kurulum
+              Kılavuzu</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Durum
+              Sayfası</a>
+            <a href="#" style="font-size:13px;color:#71717a;text-decoration:none;letter-spacing:-0.01em;">Destek
+              Talebi</a>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border-top:1px solid #27272a;padding-top:24px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:12px;color:#52525b;letter-spacing:-0.01em;">© 2026 Cevaplarız. Tüm hakları
+          saklıdır.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="#" style="font-size:12px;color:#52525b;text-decoration:none;">Gizlilik</a>
+          <a href="#" style="font-size:12px;color:#52525b;text-decoration:none;">Kullanım Koşulları</a>
+          <a href="#" style="font-size:12px;color:#52525b;text-decoration:none;">KVKK</a>
+          <span style="font-size:12px;color:#3f3f46;">Türkiye'de geliştirildi 🇹🇷</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Pricing tab toggle
+    function switchTab(btn, period) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Comparison table data
+    const compareData = [
+      ['Yanıt yöntemi', 'Canlı katalog bazlı yanıt', 'Statik şablon', true],
+      ['Katalog güncellemesi', 'Otomatik (her değişiklikte)', 'Manuel güncelleme', true],
+      ['Güven skoru', '0–100 renk kodlu', 'Yok', true],
+      ['Kaynak şeffaflığı', 'Her yanıtta görünür', 'Yok', true],
+      ['Otonom mod', 'Varsayılan', 'Mevcut', false],
+      ['Kategori bazında mod', 'Evet', 'Hayır', true],
+      ['Katalog iyileştirme önerisi', 'Evet', 'Hayır', true],
+      ['Türkçe dil desteği', 'Güçlü ve doğal', 'Mevcut', false],
+      ['Hepsiburada entegrasyonu', 'Tam entegrasyon', 'Tam entegrasyon', false],
+    ];
+    const rowsEl = document.getElementById('compare-rows');
+    compareData.forEach((row, i) => {
+      const [feature, ours, theirs, weBetter] = row;
+      rowsEl.innerHTML += `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:14px 24px;border-bottom:${i < compareData.length - 1 ? '1px solid #f4f4f5' : 'none'};align-items:center;">
+      <div style="font-size:14px;color:#27272a;font-weight:500;letter-spacing:-0.01em;">${feature}</div>
+      <div style="text-align:center;font-size:13px;color:${weBetter ? '#16a34a' : '#27272a'};font-weight:${weBetter ? '600' : '500'};letter-spacing:-0.01em;">${weBetter ? '✓ ' : ''}${ours}</div>
+      <div style="text-align:center;font-size:13px;color:${weBetter ? '#dc2626' : '#71717a'};font-weight:500;letter-spacing:-0.01em;">${weBetter && theirs === 'Yok' ? '✗ ' : ''}${theirs}</div>
+    </div>`;
+    });
+
+    // FAQ data
+    const faqData = [
+      ['Cevaplarız nasıl çalışır?', 'Cevaplarız, Hepsiburada mağazanıza bağlandıktan sonra ürün kataloğunuzu otomatik olarak okur. Müşteriden soru geldiğinde, ilgili ürün bilgisini katalogdan bulur ve güven skoruyla birlikte bir yanıt oluşturur. Güven skoru yüksekse yanıt doğrudan gönderilir; düşükse önce onayınıza sunulur.'],
+      ['Hepsiburada entegrasyonu nasıl çalışır?', 'Hepsiburada API bilgilerinizle Cevaplarız\'ı yetkilendirirsiniz. Sistem her 2 dakikada bir bekleyen soruları otomatik çeker, önceliği son yanıt tarihine göre sıralar ve yanıtları Hepsiburada üzerinden gönderir. Kurulum 2 dakikadan az sürer.'],
+      ['Güven skoru ne işe yarıyor?', 'Güven skoru, üretilen yanıtın ne kadar doğru ve eksiksiz olduğunu gösterir. Yeşil (≥75): Yanıt otomatik gönderilir. Sarı (50–74): Onay kuyruğuna alınır, size bildirim gelir. Kırmızı (<50): Sizi yönlendirir ve hangi ürün bilgisinin eksik olduğunu belirtir.'],
+      ['Otonom mod ile yanıt ne kadar sürer?', 'Otonom modda ortalama yanıt süresi 5 dakikanın altındadır. Sistem soruyu aldıktan sonra ürün bilgisini bulur, yanıt oluşturur ve Hepsiburada\'ya doğrudan iletir. Güven skoru ≥75 ise hiçbir müdahale gerekmez.'],
+      ['Onay modu ne zaman devreye girer?', 'Üç durumda: güven skoru 75\'in altına düştüğünde, kategori veya mağaza genelinde "Onaylı Mod" seçtiğinizde, ve sistem yanıt üretemediğinde. Onay modunda tek tıkla onaylayabilir veya yanıtı düzenleyebilirsiniz.'],
+      ['KVKK ve veri güvenliği?', 'Cevaplarız, KVKK gereklilikleri ile uyumludur. Müşteri sorularını ve yanıtlarını Türkiye\'de barındırılan sunucularda saklarız. Veriler AES-256 ile şifrelenir. Müşteri kişisel verileri üçüncü taraflarla paylaşılmaz.'],
+      ['Ücretsiz plan ne zaman sona erer?', 'Ücretsiz plan 100 yanıt kredisiyle başlar. Krediler tükendiğinde hesabınız pasif moda geçer. Zaman sınırı yoktur — ne zaman isterseniz ücretli plana geçebilirsiniz.'],
+    ];
+    const faqEl = document.getElementById('faq-list');
+    faqData.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'faq-item';
+      div.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;" onclick="toggleFaq(this)">
+      <span style="font-size:15px;font-weight:600;color:#18181b;letter-spacing:-0.01em;line-height:1.5;">${item[0]}</span>
+      <span class="faq-icon" style="font-size:18px;color:#71717a;font-weight:300;flex-shrink:0;line-height:1;user-select:none;">+</span>
+    </div>
+    <div class="faq-answer">${item[1]}</div>`;
+      faqEl.appendChild(div);
+    });
+
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const icon = el.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+  </script>
+
+  <!-- ============================================================
+       AUTH MODAL
+  ============================================================ -->
+  <div id="auth-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(9,9,11,0.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:36px;width:100%;max-width:400px;margin:24px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,0.22);">
+      <button onclick="closeAuthModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;color:#71717a;font-size:22px;line-height:1;padding:4px;">×</button>
+      <!-- Logo -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
+        <div style="width:26px;height:26px;background:#09090b;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 10L7 4L11 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 8H9.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span style="font-size:16px;font-weight:700;letter-spacing:-0.04em;color:#18181b;">Cevaplarız</span>
+      </div>
+      <!-- Tabs -->
+      <div style="display:flex;background:#f4f4f5;border-radius:9999px;padding:3px;margin-bottom:24px;">
+        <button id="tab-login" onclick="switchAuthTab('login')" style="flex:1;font-size:13px;font-weight:600;padding:7px;border-radius:9999px;border:none;cursor:pointer;background:#18181b;color:#fff;transition:all 0.15s;">Giriş Yap</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" style="flex:1;font-size:13px;font-weight:500;padding:7px;border-radius:9999px;border:none;cursor:pointer;background:transparent;color:#71717a;transition:all 0.15s;">Kayıt Ol</button>
+      </div>
+      <!-- Login Form -->
+      <form id="form-login" onsubmit="submitLogin(event)">
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">E-posta</label>
+          <input type="email" id="login-email" required placeholder="ornek@eposta.com" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">Şifre</label>
+          <input type="password" id="login-password" required placeholder="••••••••" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div id="login-error" style="display:none;color:#dc2626;font-size:12px;margin-bottom:12px;padding:8px 10px;background:#fef2f2;border-radius:8px;"></div>
+        <button type="submit" id="login-btn" style="width:100%;background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:11px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;letter-spacing:-0.01em;">Giriş Yap</button>
+      </form>
+      <!-- Register Form -->
+      <form id="form-register" style="display:none;" onsubmit="submitRegister(event)">
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">Ad Soyad</label>
+          <input type="text" id="reg-name" required placeholder="Adınız Soyadınız" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">E-posta</label>
+          <input type="email" id="reg-email" required placeholder="ornek@eposta.com" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">Telefon <span style="color:#a1a1aa;font-weight:400;">(opsiyonel)</span></label>
+          <input type="tel" id="reg-phone" placeholder="+90 5xx xxx xx xx" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:12px;font-weight:600;color:#18181b;display:block;margin-bottom:5px;">Şifre <span style="color:#a1a1aa;font-weight:400;">(en az 8 karakter)</span></label>
+          <input type="password" id="reg-password" required minlength="8" placeholder="••••••••" style="width:100%;padding:9px 11px;border:1px solid #e4e4e7;border-radius:9px;font-size:14px;outline:none;font-family:inherit;box-sizing:border-box;" onfocus="this.style.borderColor='#18181b'" onblur="this.style.borderColor='#e4e4e7'"/>
+        </div>
+        <div id="register-error" style="display:none;color:#dc2626;font-size:12px;margin-bottom:12px;padding:8px 10px;background:#fef2f2;border-radius:8px;"></div>
+        <button type="submit" id="register-btn" style="width:100%;background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:11px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;letter-spacing:-0.01em;">Kayıt Ol</button>
+        <p style="font-size:11px;color:#a1a1aa;text-align:center;margin-top:12px;line-height:1.5;">Kayıt olarak Kullanım Koşulları ve KVKK'yı kabul etmiş olursunuz.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAYMENT MODAL (iyzico checkout form injected here)
+  ============================================================ -->
+  <div id="payment-modal" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(9,9,11,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:100%;max-width:480px;margin:24px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,0.22);max-height:90vh;overflow-y:auto;">
+      <button onclick="closePaymentModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;color:#71717a;font-size:22px;line-height:1;padding:4px;z-index:1;">×</button>
+      <div id="payment-modal-content">
+        <div style="text-align:center;padding:32px 0;">
+          <div style="font-size:13px;color:#71717a;">Ödeme formu yükleniyor...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DASHBOARD PANEL (slide-in from right)
+  ============================================================ -->
+  <div id="dashboard-overlay" onclick="closeDashboard()" style="display:none;position:fixed;inset:0;z-index:190;background:rgba(9,9,11,0.3);"></div>
+  <div id="dashboard-panel" style="display:none;position:fixed;top:0;right:0;bottom:0;z-index:195;width:340px;background:#fff;border-left:1px solid #e4e4e7;padding:28px;overflow-y:auto;box-shadow:-8px 0 32px rgba(0,0,0,0.08);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <span style="font-size:15px;font-weight:700;color:#18181b;">Hesabım</span>
+      <button onclick="closeDashboard()" style="background:none;border:none;cursor:pointer;color:#71717a;font-size:20px;">×</button>
+    </div>
+    <div id="dashboard-content"></div>
+  </div>
+
+  <!-- ============================================================
+       TOAST
+  ============================================================ -->
+  <div id="toast" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:300;background:#18181b;color:#fff;font-size:13px;font-weight:500;padding:12px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.2);white-space:nowrap;"></div>
+
+  <script>
+    // ── State ──────────────────────────────────────────────────
+    const TOKEN_KEY = 'cvz_token';
+    const PLAN_KEY  = 'cvz_pending_plan';
+
+    const getToken  = () => localStorage.getItem(TOKEN_KEY);
+    const setToken  = t  => localStorage.setItem(TOKEN_KEY, t);
+    const clearToken= () => localStorage.removeItem(TOKEN_KEY);
+
+    let currentUser = null;
+    let currentSub  = null;
+
+    // ── Init ───────────────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Handle ?payment= URL params
+      const params = new URLSearchParams(location.search);
+      if (params.get('payment') === 'success') {
+        history.replaceState({}, '', '/');
+        showToast('Ödeme başarılı! Aboneliğiniz aktif edildi.', 5000);
+      } else if (params.get('payment') === 'fail') {
+        history.replaceState({}, '', '/');
+        showToast('Ödeme başarısız. Lütfen tekrar deneyin.', 5000);
+      }
+
+      if (getToken()) {
+        await refreshSession();
+      }
+    });
+
+    async function refreshSession() {
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { 'Authorization': 'Bearer ' + getToken() }
+        });
+        if (!res.ok) { clearToken(); return; }
+        const data = await res.json();
+        currentUser = data.user;
+        currentSub  = data.subscription;
+        updateNavForUser();
+
+        // If there's a pending plan after login, start payment
+        const pending = sessionStorage.getItem(PLAN_KEY);
+        if (pending) {
+          sessionStorage.removeItem(PLAN_KEY);
+          await initializePayment(pending);
+        }
+      } catch (e) {
+        clearToken();
+      }
+    }
+
+    // ── Nav Update ─────────────────────────────────────────────
+    function updateNavForUser() {
+      const cta = document.getElementById('nav-cta');
+      if (!cta || !currentUser) return;
+      const firstName = currentUser.full_name.split(' ')[0];
+      const plan = currentSub ? currentSub.plan : 'free';
+      const planLabel = plan !== 'free'
+        ? `<span style="background:#dcfce7;color:#16a34a;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:6px;">${plan.toUpperCase()}</span>`
+        : '';
+      cta.innerHTML = `<a href="#" onclick="event.preventDefault();showDashboard()"
+        style="background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;"
+        onmouseover="this.style.background='#27272a'" onmouseout="this.style.background='#09090b'">${firstName}${planLabel}</a>`;
+    }
+
+    // ── CTA Handler ────────────────────────────────────────────
+    function handlePlanClick(plan) {
+      if (plan === 'enterprise') {
+        window.location.href = 'mailto:satis@cevaplariz.com';
+        return;
+      }
+      if (!getToken()) {
+        sessionStorage.setItem(PLAN_KEY, plan);
+        openAuthModal('register');
+        return;
+      }
+      if (plan === 'free') {
+        showDashboard();
+        return;
+      }
+      initializePayment(plan);
+    }
+
+    // ── Auth Modal ─────────────────────────────────────────────
+    function openAuthModal(tab) {
+      switchAuthTab(tab || 'login');
+      const modal = document.getElementById('auth-modal');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').style.display    = isLogin ? 'block' : 'none';
+      document.getElementById('form-register').style.display = isLogin ? 'none'  : 'block';
+      document.getElementById('tab-login').style.background    = isLogin ? '#18181b' : 'transparent';
+      document.getElementById('tab-login').style.color         = isLogin ? '#fff'    : '#71717a';
+      document.getElementById('tab-login').style.fontWeight    = isLogin ? '600'     : '500';
+      document.getElementById('tab-register').style.background = isLogin ? 'transparent' : '#18181b';
+      document.getElementById('tab-register').style.color      = isLogin ? '#71717a'     : '#fff';
+      document.getElementById('tab-register').style.fontWeight = isLogin ? '500'          : '600';
+      document.getElementById('login-error').style.display    = 'none';
+      document.getElementById('register-error').style.display = 'none';
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('auth-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('auth-modal')) closeAuthModal();
+    });
+
+    // ── Login Submit ───────────────────────────────────────────
+    async function submitLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const errEl = document.getElementById('login-error');
+      errEl.style.display = 'none';
+      btn.textContent = 'Giriş yapılıyor...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email:    document.getElementById('login-email').value,
+            password: document.getElementById('login-password').value,
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error;
+          errEl.style.display = 'block';
+          return;
+        }
+        setToken(data.token);
+        currentUser = data.user;
+        currentSub  = data.subscription;
+        updateNavForUser();
+        closeAuthModal();
+
+        const pending = sessionStorage.getItem(PLAN_KEY);
+        if (pending) {
+          sessionStorage.removeItem(PLAN_KEY);
+          await initializePayment(pending);
+        } else {
+          showDashboard();
+        }
+      } catch {
+        errEl.textContent = 'Bağlantı hatası. Lütfen tekrar deneyin.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.textContent = 'Giriş Yap';
+        btn.disabled = false;
+      }
+    }
+
+    // ── Register Submit ────────────────────────────────────────
+    async function submitRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('register-btn');
+      const errEl = document.getElementById('register-error');
+      errEl.style.display = 'none';
+      btn.textContent = 'Kayıt oluşturuluyor...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email:    document.getElementById('reg-email').value,
+            password: document.getElementById('reg-password').value,
+            fullName: document.getElementById('reg-name').value,
+            phone:    document.getElementById('reg-phone').value || undefined,
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error;
+          errEl.style.display = 'block';
+          return;
+        }
+        setToken(data.token);
+        currentUser = data.user;
+        currentSub  = data.subscription;
+        updateNavForUser();
+        closeAuthModal();
+
+        const pending = sessionStorage.getItem(PLAN_KEY);
+        if (pending) {
+          sessionStorage.removeItem(PLAN_KEY);
+          await initializePayment(pending);
+        } else {
+          showDashboard();
+        }
+      } catch {
+        errEl.textContent = 'Bağlantı hatası. Lütfen tekrar deneyin.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.textContent = 'Kayıt Ol';
+        btn.disabled = false;
+      }
+    }
+
+    // ── Payment ────────────────────────────────────────────────
+    async function initializePayment(plan) {
+      const planNames = { starter: 'Starter (₺149/ay)', pro: 'Pro (₺299/ay)' };
+      openPaymentModal('Ödeme bilgileri hazırlanıyor...');
+
+      try {
+        const res = await fetch('/api/payment/initialize', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getToken()
+          },
+          body: JSON.stringify({ plan })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          closePaymentModal();
+          showToast(data.error || 'Ödeme başlatılamadı.', 4000);
+          return;
+        }
+        // Inject iyzico checkout form
+        const container = document.getElementById('payment-modal-content');
+        container.innerHTML = `
+          <div style="margin-bottom:20px;">
+            <div style="font-size:15px;font-weight:700;color:#18181b;margin-bottom:4px;">Ödeme Bilgileri</div>
+            <div style="font-size:13px;color:#71717a;">Plan: <strong>${planNames[plan]}</strong> — aylık otomatik yenileme</div>
+          </div>
+          ${data.checkoutFormContent}
+        `;
+      } catch {
+        closePaymentModal();
+        showToast('Bağlantı hatası. Lütfen tekrar deneyin.', 4000);
+      }
+    }
+
+    function openPaymentModal(loadingText) {
+      document.getElementById('payment-modal-content').innerHTML = `<div style="text-align:center;padding:40px 0;"><div style="font-size:13px;color:#71717a;">${loadingText || 'Yükleniyor...'}</div></div>`;
+      document.getElementById('payment-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('payment-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('payment-modal')) closePaymentModal();
+    });
+
+    // ── Dashboard ──────────────────────────────────────────────
+    function showDashboard() {
+      if (!currentUser) return;
+      const plan   = currentSub ? currentSub.plan : 'free';
+      const status = currentSub ? currentSub.status : 'active';
+      const planDisplayNames = { free: 'Ücretsiz', starter: 'Starter', pro: 'Pro' };
+      const periodEnd = currentSub && currentSub.current_period_end
+        ? new Date(currentSub.current_period_end).toLocaleDateString('tr-TR')
+        : null;
+
+      let planBadge = `<span style="background:#f4f4f5;color:#71717a;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;">ÜCRETSİZ</span>`;
+      if (plan === 'starter') planBadge = `<span style="background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;">STARTER</span>`;
+      if (plan === 'pro')     planBadge = `<span style="background:#dcfce7;color:#16a34a;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;">PRO</span>`;
+
+      let periodHtml = '';
+      if (periodEnd) {
+        periodHtml = `<div style="font-size:12px;color:#71717a;margin-top:4px;">Dönem sonu: ${periodEnd}</div>`;
+        if (currentSub && currentSub.cancel_at_period_end) {
+          periodHtml += `<div style="font-size:12px;color:#d97706;margin-top:4px;">İptal talep edildi — dönem sonunda sona erecek</div>`;
+        }
+      }
+
+      let upgradeHtml = '';
+      if (plan === 'free') {
+        upgradeHtml = `
+          <div style="margin-top:20px;">
+            <div style="font-size:12px;font-weight:600;color:#18181b;margin-bottom:10px;">Planı Yükselt</div>
+            <button onclick="closeDashboard();handlePlanClick('starter')" style="display:block;width:100%;text-align:center;background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:10px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;margin-bottom:8px;">Starter — ₺149/ay</button>
+            <button onclick="closeDashboard();handlePlanClick('pro')" style="display:block;width:100%;text-align:center;background:#fff;color:#09090b;font-size:13px;font-weight:600;padding:10px;border-radius:9px;border:1px solid #e4e4e7;cursor:pointer;font-family:inherit;">Pro — ₺299/ay</button>
+          </div>`;
+      } else if (plan === 'starter') {
+        upgradeHtml = `
+          <div style="margin-top:20px;">
+            <button onclick="closeDashboard();handlePlanClick('pro')" style="display:block;width:100%;text-align:center;background:#09090b;color:#fff;font-size:13px;font-weight:600;padding:10px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;">Pro'ya Yükselt — ₺299/ay</button>
+          </div>`;
+      }
+
+      let cancelHtml = '';
+      if (plan !== 'free' && currentSub && !currentSub.cancel_at_period_end) {
+        cancelHtml = `<button onclick="confirmCancel()" style="margin-top:12px;display:block;width:100%;text-align:center;background:none;color:#dc2626;font-size:12px;font-weight:500;padding:8px;border-radius:9px;border:1px solid #fecaca;cursor:pointer;font-family:inherit;">Aboneliği İptal Et</button>`;
+      }
+
+      document.getElementById('dashboard-content').innerHTML = `
+        <div style="background:#f4f4f5;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;color:#71717a;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Mevcut Plan</div>
+          <div style="display:flex;align-items:center;gap:8px;">${planBadge}</div>
+          ${periodHtml}
+          ${upgradeHtml}
+          ${cancelHtml}
+        </div>
+        <div style="background:#f4f4f5;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;color:#71717a;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Hesap Bilgileri</div>
+          <div style="font-size:13px;font-weight:600;color:#18181b;">${currentUser.full_name}</div>
+          <div style="font-size:12px;color:#71717a;margin-top:2px;">${currentUser.email}</div>
+        </div>
+        <button onclick="logout()" style="display:block;width:100%;text-align:center;background:none;color:#71717a;font-size:13px;font-weight:500;padding:10px;border-radius:9px;border:1px solid #e4e4e7;cursor:pointer;font-family:inherit;">Çıkış Yap</button>
+      `;
+
+      document.getElementById('dashboard-overlay').style.display = 'block';
+      document.getElementById('dashboard-panel').style.display   = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDashboard() {
+      document.getElementById('dashboard-overlay').style.display = 'none';
+      document.getElementById('dashboard-panel').style.display   = 'none';
+      document.body.style.overflow = '';
+    }
+
+    async function confirmCancel() {
+      if (!confirm('Aboneliğinizi iptal etmek istediğinizden emin misiniz? Mevcut dönem sonunda sona erecek.')) return;
+      try {
+        const res = await fetch('/api/subscription/cancel', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + getToken() }
+        });
+        const data = await res.json();
+        if (res.ok) {
+          if (currentSub) currentSub.cancel_at_period_end = true;
+          closeDashboard();
+          showToast(data.message, 5000);
+        } else {
+          showToast(data.error, 4000);
+        }
+      } catch {
+        showToast('Bağlantı hatası.', 3000);
+      }
+    }
+
+    function logout() {
+      clearToken();
+      currentUser = null;
+      currentSub  = null;
+      closeDashboard();
+      const btn = document.getElementById('nav-cta');
+      if (btn) {
+        btn.textContent = 'Ücretsiz Başla';
+        btn.onclick = e => { e.preventDefault(); handlePlanClick('free'); };
+      }
+      showToast('Çıkış yapıldı.', 2500);
+    }
+
+    // ── Toast ──────────────────────────────────────────────────
+    let _toastTimer;
+    function showToast(msg, duration) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => { el.style.display = 'none'; }, duration || 3000);
+    }
+  </script>
+</body>
+
+</html>
